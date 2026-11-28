@@ -1,0 +1,27 @@
+{
+  "name": "prescribed_curve",
+  "checkpoint_sha256": "080b7e5dd76c98a75fca7f92cc4ec314907a7f7340c809b739b1e2eabc0e3133",
+  "model": {
+    "rmse_X": 0.00020130452715131495,
+    "max_X": 0.0006530252060892999
+  },
+  "replay": {
+    "rmse_X": 0.0002010814610177993,
+    "max_X": 0.0006539405555878244
+  },
+  "zero_field": {
+    "rmse_X": 0.017765618677168086,
+    "max_X": 0.029227556878653676
+  },
+  "model_replay_rmse_X": 9.222918846715625e-06,
+  "time_s": 1.7366526087413456,
+  "model_time_s": 1.736689005039992,
+  "target_z_end": 0.65,
+  "transverse_span_X": 0.058455113757307345,
+  "min_axial_velocity_replay": 0.9955368246545855,
+  "peak_total_amplitude": 0.6435868142850931,
+  "pilot_pass": true,
+  "iterations": 85,
+  "optimizer_converged": false,
+  "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+}

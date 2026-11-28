@@ -18,11 +18,17 @@ CASES = [
     ("constant_left", [.05, -.65], .55, lambda t: (.46, 0.)),
     ("source_switch", [.12, -.60], .64, lambda t: (.24*(1-np.tanh((t-.59)/.16)), .24*(1+np.tanh((t-.59)/.16)))),
     ("alternating", [-.10, -.55], .65, lambda t: (.26+.18*np.sin(4*np.pi*t/1.2), .26-.18*np.sin(4*np.pi*t/1.2))),
-    ("short_pulse", [.08, -.75], .60, lambda t: (.12+.46*np.exp(-((t-.49)/.065)**2), .20)),
+    ("short_pulse", [.08, -.75], .60,
+     lambda t: (.12+.37*np.exp(-((t-.49)/.065)**2), .20)),
+    ("constant_right", [-.05, -.65], .55, lambda t: (0., .32)),
+    ("opposed_gaussian", [-.08, -.65], .65,
+     lambda t: (.42*np.exp(-((t-.63)/.24)**2), -.12)),
+    ("frequency_sweep", [.03, -.65], .65,
+     lambda t: (.26*np.sin(2*np.pi*(.3*t+.35*t*t)), .10)),
+    ("triangular_drive", [-.02, -.72], .70,
+     lambda t: (.30*(2*abs(2*((.7*t)%1)-1)-1), .08)),
+    ("prescribed_curve", [.04, -.65], .65, None),
 ]
-# Keep total amplitude below the declared limit, including the short pulse.
-CASES[-1] = ("short_pulse", [.08, -.75], .60,
-             lambda t: (.12+.37*np.exp(-((t-.49)/.065)**2), .20))
 PAR = Parameters()
 TOL = .01  # in X, equivalent to .75 micrometres for this tube
 
@@ -42,6 +48,12 @@ def physical_path(law, q0, duration, z_end=None, step=.0025):
     return times, sol.sol(times).T
 
 def make_target(q0, z_end, law):
+    if law is None:
+        z = np.linspace(q0[1], z_end, 401)
+        fraction = (z - z[0]) / (z[-1] - z[0])
+        # A spatial target specified without a generating command or time grid.
+        x = q0[0] + .045 * np.sin(np.pi * fraction)**2 * np.sin(2*np.pi * fraction)
+        return z, x
     times, path = physical_path(law, q0, 3.2, z_end=z_end)
     if not feasible(path) or np.any(np.diff(path[:, 1]) <= 0):
         raise ValueError("Reference target must be admissible and axially monotone.")

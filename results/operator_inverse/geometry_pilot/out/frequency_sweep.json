@@ -1,0 +1,27 @@
+{
+  "name": "frequency_sweep",
+  "checkpoint_sha256": "080b7e5dd76c98a75fca7f92cc4ec314907a7f7340c809b739b1e2eabc0e3133",
+  "model": {
+    "rmse_X": 8.048172261766589e-05,
+    "max_X": 0.00030060485300999196
+  },
+  "replay": {
+    "rmse_X": 8.088244894761604e-05,
+    "max_X": 0.00029528229303274825
+  },
+  "zero_field": {
+    "rmse_X": 0.012575334493307472,
+    "max_X": 0.02079581824979594
+  },
+  "model_replay_rmse_X": 7.107365622657184e-06,
+  "time_s": 1.7341114182686383,
+  "model_time_s": 1.7341420980174518,
+  "target_z_end": 0.65,
+  "transverse_span_X": 0.021238434042122376,
+  "min_axial_velocity_replay": 0.9990541521285303,
+  "peak_total_amplitude": 0.4629570120961629,
+  "pilot_pass": true,
+  "iterations": 85,
+  "optimizer_converged": false,
+  "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+}

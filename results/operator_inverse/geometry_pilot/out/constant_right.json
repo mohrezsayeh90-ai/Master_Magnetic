@@ -1,0 +1,27 @@
+{
+  "name": "constant_right",
+  "checkpoint_sha256": "080b7e5dd76c98a75fca7f92cc4ec314907a7f7340c809b739b1e2eabc0e3133",
+  "model": {
+    "rmse_X": 1.3408979662414692e-05,
+    "max_X": 3.546782977189439e-05
+  },
+  "replay": {
+    "rmse_X": 3.585166496401607e-05,
+    "max_X": 5.712811435860249e-05
+  },
+  "zero_field": {
+    "rmse_X": 0.047162523220884184,
+    "max_X": 0.08147029623306073
+  },
+  "model_replay_rmse_X": 3.239575420685763e-05,
+  "time_s": 1.6012877343293883,
+  "model_time_s": 1.6012960935863199,
+  "target_z_end": 0.55,
+  "transverse_span_X": 0.08147029623306073,
+  "min_axial_velocity_replay": 0.9975351090396599,
+  "peak_total_amplitude": 0.4103232891084505,
+  "pilot_pass": true,
+  "iterations": 85,
+  "optimizer_converged": false,
+  "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+}
